@@ -1,5 +1,5 @@
-import io.github.kmpphonenumber.buildlogic.GenerateCoreMetadata
-import io.github.kmpphonenumber.buildlogic.GenerateTestFixtures
+import net.nedron.kmpphonenumber.buildlogic.GenerateCoreMetadata
+import net.nedron.kmpphonenumber.buildlogic.GenerateTestFixtures
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -9,7 +9,7 @@ plugins {
     id("kmpphonenumber.metadata")
 }
 
-group = "io.github.kmpphonenumber"
+group = "net.nedron.kmpphonenumber"
 version = "1.0.0"
 
 val generateMetadata by tasks.registering(GenerateCoreMetadata::class) {
@@ -27,7 +27,7 @@ kotlin {
 
     jvm()
     androidLibrary {
-        namespace = "io.github.kmpphonenumber"
+        namespace = "net.nedron.kmpphonenumber"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 

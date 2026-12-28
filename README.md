@@ -11,10 +11,10 @@ time beyond the Kotlin standard library.
 
 | Artifact | Contents |
 | --- | --- |
-| `io.github.kmpphonenumber:kmpphonenumber` | Parsing, validation, formatting, as-you-type formatting, number matching, finding numbers in text, short numbers |
-| `io.github.kmpphonenumber:kmpphonenumber-geocoder` | Where a number is from, in 34 languages |
-| `io.github.kmpphonenumber:kmpphonenumber-carrier` | The carrier a number was originally assigned to |
-| `io.github.kmpphonenumber:kmpphonenumber-timezones` | The time zones a number may belong to |
+| `net.nedron.kmpphonenumber:kmpphonenumber` | Parsing, validation, formatting, as-you-type formatting, number matching, finding numbers in text, short numbers |
+| `net.nedron.kmpphonenumber:kmpphonenumber-geocoder` | Where a number is from, in 34 languages |
+| `net.nedron.kmpphonenumber:kmpphonenumber-carrier` | The carrier a number was originally assigned to |
+| `net.nedron.kmpphonenumber:kmpphonenumber-timezones` | The time zones a number may belong to |
 
 The three data modules are optional and each depends on the core module. Add only the ones you
 use: the geocoder carries about 2 MB of place names.
@@ -23,16 +23,29 @@ use: the geocoder carries about 2 MB of place names.
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kmpphonenumber:kmpphonenumber:<version>")
+            implementation("net.nedron.kmpphonenumber:kmpphonenumber:<version>")
         }
     }
 }
 ```
 
+The change from `io.github.kmpphonenumber` is breaking: replace that prefix with
+`net.nedron.kmpphonenumber` in dependency groups and imports, then recompile your application.
+Artifact IDs and package suffixes remain the same; no compatibility aliases are provided.
+
 ## Usage
 
 The API follows libphonenumber's, adapted to Kotlin. If you know the Java library, see the
 [mapping from its API](docs/upstream-api-mapping.md).
+
+Import the APIs you use, for example:
+
+```kotlin
+import net.nedron.kmpphonenumber.PhoneNumberUtil
+import net.nedron.kmpphonenumber.geocoder.PhoneNumberOfflineGeocoder
+import net.nedron.kmpphonenumber.carrier.PhoneNumberToCarrierMapper
+import net.nedron.kmpphonenumber.timezones.PhoneNumberToTimeZonesMapper
+```
 
 ### Parsing and validating
 

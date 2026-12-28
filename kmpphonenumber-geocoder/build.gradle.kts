@@ -1,5 +1,5 @@
-import io.github.kmpphonenumber.buildlogic.GenerateCountryNames
-import io.github.kmpphonenumber.buildlogic.GeneratePrefixData
+import net.nedron.kmpphonenumber.buildlogic.GenerateCountryNames
+import net.nedron.kmpphonenumber.buildlogic.GeneratePrefixData
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -9,27 +9,27 @@ plugins {
     id("kmpphonenumber.metadata")
 }
 
-group = "io.github.kmpphonenumber"
+group = "net.nedron.kmpphonenumber"
 version = "1.0.0"
 
 val generateGeocodingData by tasks.registering(GeneratePrefixData::class) {
     description = "Generates bundled geocoding data from the pinned libphonenumber release."
     dataDirectory = "geocoding"
-    packageName = "io.github.kmpphonenumber.geocoder.generated"
+    packageName = "net.nedron.kmpphonenumber.geocoder.generated"
     objectName = "GeneratedGeocodingData"
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/geocoding/kotlin")
 }
 
 val generateCountryNames by tasks.registering(GenerateCountryNames::class) {
     description = "Generates localized country names from the pinned CLDR release."
-    packageName = "io.github.kmpphonenumber.geocoder.generated"
+    packageName = "net.nedron.kmpphonenumber.geocoder.generated"
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/countryNames/kotlin")
 }
 
 val generateTestGeocodingData by tasks.registering(GeneratePrefixData::class) {
     description = "Generates upstream's geocoding test data for the ported unit tests."
     dataDirectory = "test/geocoding"
-    packageName = "io.github.kmpphonenumber.geocoder.testing.generated"
+    packageName = "net.nedron.kmpphonenumber.geocoder.testing.generated"
     objectName = "GeneratedTestGeocodingData"
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/testGeocoding/kotlin")
 }
@@ -39,7 +39,7 @@ kotlin {
 
     jvm()
     androidLibrary {
-        namespace = "io.github.kmpphonenumber.geocoder"
+        namespace = "net.nedron.kmpphonenumber.geocoder"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
