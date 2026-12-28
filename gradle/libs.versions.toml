@@ -1,0 +1,23 @@
+[versions]
+agp = "9.4.0"
+android-compileSdk = "37"
+android-minSdk = "24"
+kotlin = "2.4.10"
+vanniktech-maven-publish = "0.36.0"
+# Upstream releases the bundled data is generated from. Bump together with gradle/upstream-checksums.properties.
+libphonenumber = "9.0.46"
+libphonenumber-geocoder = "3.46"
+libphonenumber-carrier = "2.46"
+cldr = "49.1.0"
+
+[libraries]
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+# Test-only reference implementation for differential tests. Never a runtime dependency.
+google-libphonenumber = { module = "com.googlecode.libphonenumber:libphonenumber", version.ref = "libphonenumber" }
+google-libphonenumber-geocoder = { module = "com.googlecode.libphonenumber:geocoder", version.ref = "libphonenumber-geocoder" }
+google-libphonenumber-carrier = { module = "com.googlecode.libphonenumber:carrier", version.ref = "libphonenumber-carrier" }
+
+[plugins]
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+vanniktech-mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech-maven-publish" }

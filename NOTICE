@@ -1,0 +1,19 @@
+kmpphonenumber
+A Kotlin Multiplatform phone number library.
+
+This product is a Kotlin port of, and bundles data derived from, the following works.
+
+libphonenumber
+Copyright (C) The Libphonenumber Authors
+https://github.com/google/libphonenumber
+Licensed under the Apache License, Version 2.0.
+The parsing, validation, formatting, matching, and mapping algorithms are ported from
+libphonenumber's Java implementation. The bundled phone number metadata, short number
+metadata, alternate formats, geocoding data, carrier data, and time zone data are generated
+from libphonenumber's resource files.
+
+Unicode Common Locale Data Repository (CLDR)
+Copyright (C) Unicode, Inc.
+https://cldr.unicode.org
+Licensed under the Unicode License V3 (https://www.unicode.org/license.txt).
+The localized territory names bundled with the geocoder module are derived from CLDR.
