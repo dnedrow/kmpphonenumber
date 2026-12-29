@@ -1,5 +1,6 @@
 import net.momsplate.kmpphonenumber.buildlogic.GenerateCountryNames
 import net.momsplate.kmpphonenumber.buildlogic.GeneratePrefixData
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -38,7 +39,7 @@ kotlin {
     explicitApi()
 
     jvm()
-    androidLibrary {
+    android {
         namespace = "net.momsplate.kmpphonenumber.geocoder"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
@@ -60,6 +61,7 @@ kotlin {
         browser()
         nodejs()
     }
+    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
     }

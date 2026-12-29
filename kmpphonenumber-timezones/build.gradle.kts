@@ -1,4 +1,5 @@
 import net.momsplate.kmpphonenumber.buildlogic.GenerateTimeZoneData
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -31,7 +32,7 @@ kotlin {
     explicitApi()
 
     jvm()
-    androidLibrary {
+    android {
         namespace = "net.momsplate.kmpphonenumber.timezones"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
@@ -53,6 +54,7 @@ kotlin {
         browser()
         nodejs()
     }
+    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
     }
