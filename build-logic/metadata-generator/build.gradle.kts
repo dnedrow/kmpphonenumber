@@ -14,11 +14,11 @@ gradlePlugin {
     plugins {
         register("upstream") {
             id = "kmpphonenumber.upstream"
-            implementationClass = "net.nedron.kmpphonenumber.buildlogic.UpstreamPlugin"
+            implementationClass = "net.momsplate.kmpphonenumber.buildlogic.UpstreamPlugin"
         }
         register("metadata") {
             id = "kmpphonenumber.metadata"
-            implementationClass = "net.nedron.kmpphonenumber.buildlogic.MetadataPlugin"
+            implementationClass = "net.momsplate.kmpphonenumber.buildlogic.MetadataPlugin"
         }
     }
 }

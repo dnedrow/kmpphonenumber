@@ -1,4 +1,4 @@
-import net.nedron.kmpphonenumber.buildlogic.GenerateTimeZoneData
+import net.momsplate.kmpphonenumber.buildlogic.GenerateTimeZoneData
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -8,13 +8,13 @@ plugins {
     id("kmpphonenumber.metadata")
 }
 
-group = "net.nedron.kmpphonenumber"
+group = "net.momsplate.kmpphonenumber"
 version = "1.0.0"
 
 val generateTimeZoneData by tasks.registering(GenerateTimeZoneData::class) {
     description = "Generates the bundled time zone map from the pinned libphonenumber release."
     dataFile = "timezones/map_data.txt"
-    packageName = "net.nedron.kmpphonenumber.timezones.generated"
+    packageName = "net.momsplate.kmpphonenumber.timezones.generated"
     functionName = "timeZoneMapData"
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/timezones/kotlin")
 }
@@ -22,7 +22,7 @@ val generateTimeZoneData by tasks.registering(GenerateTimeZoneData::class) {
 val generateTestTimeZoneData by tasks.registering(GenerateTimeZoneData::class) {
     description = "Generates upstream's time zone test data for the ported unit tests."
     dataFile = "test/timezones/map_data.txt"
-    packageName = "net.nedron.kmpphonenumber.timezones.testing.generated"
+    packageName = "net.momsplate.kmpphonenumber.timezones.testing.generated"
     functionName = "testTimeZoneMapData"
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/testTimezones/kotlin")
 }
@@ -32,7 +32,7 @@ kotlin {
 
     jvm()
     androidLibrary {
-        namespace = "net.nedron.kmpphonenumber.timezones"
+        namespace = "net.momsplate.kmpphonenumber.timezones"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 

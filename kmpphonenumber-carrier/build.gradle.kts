@@ -1,4 +1,4 @@
-import net.nedron.kmpphonenumber.buildlogic.GeneratePrefixData
+import net.momsplate.kmpphonenumber.buildlogic.GeneratePrefixData
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -8,13 +8,13 @@ plugins {
     id("kmpphonenumber.metadata")
 }
 
-group = "net.nedron.kmpphonenumber"
+group = "net.momsplate.kmpphonenumber"
 version = "1.0.0"
 
 val generateCarrierData by tasks.registering(GeneratePrefixData::class) {
     description = "Generates bundled carrier data from the pinned libphonenumber release."
     dataDirectory = "carrier"
-    packageName = "net.nedron.kmpphonenumber.carrier.generated"
+    packageName = "net.momsplate.kmpphonenumber.carrier.generated"
     objectName = "GeneratedCarrierData"
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/carrier/kotlin")
 }
@@ -22,7 +22,7 @@ val generateCarrierData by tasks.registering(GeneratePrefixData::class) {
 val generateTestCarrierData by tasks.registering(GeneratePrefixData::class) {
     description = "Generates upstream's carrier test data for the ported unit tests."
     dataDirectory = "test/carrier"
-    packageName = "net.nedron.kmpphonenumber.carrier.testing.generated"
+    packageName = "net.momsplate.kmpphonenumber.carrier.testing.generated"
     objectName = "GeneratedTestCarrierData"
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/testCarrier/kotlin")
 }
@@ -32,7 +32,7 @@ kotlin {
 
     jvm()
     androidLibrary {
-        namespace = "net.nedron.kmpphonenumber.carrier"
+        namespace = "net.momsplate.kmpphonenumber.carrier"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
