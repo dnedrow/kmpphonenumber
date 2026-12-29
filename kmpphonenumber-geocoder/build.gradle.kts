@@ -12,7 +12,7 @@ plugins {
 group = "net.momsplate.kmpphonenumber"
 version = "1.0.0"
 
-val generateGeocodingData by tasks.registering(GeneratePrefixData::class) {
+val generateGeocodingData = tasks.register<GeneratePrefixData>("generateGeocodingData") {
     description = "Generates bundled geocoding data from the pinned libphonenumber release."
     dataDirectory = "geocoding"
     packageName = "net.momsplate.kmpphonenumber.geocoder.generated"
@@ -20,13 +20,13 @@ val generateGeocodingData by tasks.registering(GeneratePrefixData::class) {
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/geocoding/kotlin")
 }
 
-val generateCountryNames by tasks.registering(GenerateCountryNames::class) {
+val generateCountryNames = tasks.register<GenerateCountryNames>("generateCountryNames") {
     description = "Generates localized country names from the pinned CLDR release."
     packageName = "net.momsplate.kmpphonenumber.geocoder.generated"
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/countryNames/kotlin")
 }
 
-val generateTestGeocodingData by tasks.registering(GeneratePrefixData::class) {
+val generateTestGeocodingData = tasks.register<GeneratePrefixData>("generateTestGeocodingData") {
     description = "Generates upstream's geocoding test data for the ported unit tests."
     dataDirectory = "test/geocoding"
     packageName = "net.momsplate.kmpphonenumber.geocoder.testing.generated"

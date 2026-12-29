@@ -11,7 +11,7 @@ plugins {
 group = "net.momsplate.kmpphonenumber"
 version = "1.0.0"
 
-val generateCarrierData by tasks.registering(GeneratePrefixData::class) {
+val generateCarrierData = tasks.register<GeneratePrefixData>("generateCarrierData") {
     description = "Generates bundled carrier data from the pinned libphonenumber release."
     dataDirectory = "carrier"
     packageName = "net.momsplate.kmpphonenumber.carrier.generated"
@@ -19,7 +19,7 @@ val generateCarrierData by tasks.registering(GeneratePrefixData::class) {
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/carrier/kotlin")
 }
 
-val generateTestCarrierData by tasks.registering(GeneratePrefixData::class) {
+val generateTestCarrierData = tasks.register<GeneratePrefixData>("generateTestCarrierData") {
     description = "Generates upstream's carrier test data for the ported unit tests."
     dataDirectory = "test/carrier"
     packageName = "net.momsplate.kmpphonenumber.carrier.testing.generated"

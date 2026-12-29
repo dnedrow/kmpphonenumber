@@ -12,12 +12,12 @@ plugins {
 group = "net.momsplate.kmpphonenumber"
 version = "1.0.0"
 
-val generateMetadata by tasks.registering(GenerateCoreMetadata::class) {
+val generateMetadata = tasks.register<GenerateCoreMetadata>("generateMetadata") {
     description = "Generates bundled phone number metadata from the pinned libphonenumber release."
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/commonMain/kotlin")
 }
 
-val generateTestFixtures by tasks.registering(GenerateTestFixtures::class) {
+val generateTestFixtures = tasks.register<GenerateTestFixtures>("generateTestFixtures") {
     description = "Generates test metadata and conformance fixtures from the pinned libphonenumber release."
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/commonTest/kotlin")
 }

@@ -11,7 +11,7 @@ plugins {
 group = "net.momsplate.kmpphonenumber"
 version = "1.0.0"
 
-val generateTimeZoneData by tasks.registering(GenerateTimeZoneData::class) {
+val generateTimeZoneData = tasks.register<GenerateTimeZoneData>("generateTimeZoneData") {
     description = "Generates the bundled time zone map from the pinned libphonenumber release."
     dataFile = "timezones/map_data.txt"
     packageName = "net.momsplate.kmpphonenumber.timezones.generated"
@@ -19,7 +19,7 @@ val generateTimeZoneData by tasks.registering(GenerateTimeZoneData::class) {
     outputDir = layout.buildDirectory.dir("generated/kmpphonenumber/timezones/kotlin")
 }
 
-val generateTestTimeZoneData by tasks.registering(GenerateTimeZoneData::class) {
+val generateTestTimeZoneData = tasks.register<GenerateTimeZoneData>("generateTestTimeZoneData") {
     description = "Generates upstream's time zone test data for the ported unit tests."
     dataFile = "test/timezones/map_data.txt"
     packageName = "net.momsplate.kmpphonenumber.timezones.testing.generated"
